@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow">
+
+    <h3>Your Tasks</h3>
+
+    <!-- STATS -->
+    <div class="row mb-3">
+        <div class="col">
+            <div class="card p-3 text-center">
+                <h5>Total</h5>
+                <h3>{{ total }}</h3>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card p-3 text-center bg-success text-white">
+                <h5>Done</h5>
+                <h3>{{ done }}</h3>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card p-3 text-center bg-warning">
+                <h5>Not done</h5>
+                <h3>{{ not_done }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD TASK -->
+    <form method="post" action="{{ url_for('add') }}" class="d-flex gap-2">
+        <input name="title" class="form-control" placeholder="New task" required>
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <hr>
+
+    <!-- TASK LIST -->
+    <ul class="list-group">
+        {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+
+            <span class="{% if task.done %}done{% endif %}">
+                {{ task.title }}
+            </span>
+
+            <div>
+                <a href="{{ url_for('done', id=task.id) }}" class="btn btn-sm btn-success">✔</a>
+                <a href="{{ url_for('delete', id=task.id) }}" class="btn btn-sm btn-danger">✖</a>
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endblock %}
